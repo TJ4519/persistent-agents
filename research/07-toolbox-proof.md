@@ -27,3 +27,7 @@ uv run --no-project --isolated --with playwright python -m toolbox.verify_browse
 ```
 
 The first command uses an explicit reference renderer. The second uses live Codex and a scripted HTTP client. The third uses live Codex and enters the edit into the actual Chrome form before the later wake. Local proof reports contain only synthetic case data and operational receipts. Subscription limits and host availability still govern live execution. A production version would need separate qualification for actual data, uptime, delivery authority and performance across a representative workload.
+
+The combined Chrome and Codex run passed. Chrome saved the first rep edit on the same work and proposal that the CLI showed. Codex selected six seconds, the stored timer survived a killed worker, and the resumed and memory-free drafts used the two different closings quoted above. The independent browser-only pass used the reference renderer.
+
+From a fresh public Git clone of `2e34a0a7bcba3d0644a71ed0b4fe4596ce80df8e`, the reference suite and all four component checks passed against the archived source. That release contains the same product and test code as this closeout. [Public source revision](https://github.com/TJ4519/persistent-agents/tree/2e34a0a7bcba3d0644a71ed0b4fe4596ce80df8e).
