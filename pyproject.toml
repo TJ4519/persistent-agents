@@ -1,0 +1,12 @@
+[project]
+name = "persistent-agents-lab"
+version = "0.1.0"
+description = "Experiments in durable execution and persistent agent behavior"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph==1.3.1",
+    "langgraph-checkpoint-sqlite==3.1.3",
+]
+
+[tool.uv]
+package = false

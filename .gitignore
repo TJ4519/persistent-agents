@@ -1,0 +1,13 @@
+.runs/
+upstreams/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.env
+.env.*
+.DS_Store
+
+# bv (beads viewer) local config and caches
+.bv/

@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {"enum": ["draft", "hold", "recheck"]},
+    "delay_seconds": {"type": "integer"},
+    "subject": {"type": "string"},
+    "body": {"type": "string"},
+    "review_note": {"type": "string"},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["action", "delay_seconds", "subject", "body", "review_note", "evidence_ids"],
+  "additionalProperties": false
+}

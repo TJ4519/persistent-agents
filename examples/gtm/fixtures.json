@@ -1,0 +1,21 @@
+{
+  "records": [
+    {"id": "crm-a", "type": "crm", "account": "Marsh Observatory", "lead": "Pip Rowe", "owner": "alice", "relationship": "warm evaluation"},
+    {"id": "history-a", "type": "contact_history", "account": "Marsh Observatory", "status": "clear", "detail": "No teammate outreach in the last seven days."},
+    {"id": "support-a", "type": "support", "account": "Marsh Observatory", "status": "clear", "detail": "No open support issue."},
+    {"id": "call-a", "type": "meeting", "account": "Marsh Observatory", "detail": "Pip asked how to compare repeated runs of a document extraction agent."},
+    {"id": "crm-b", "type": "crm", "account": "Pebble Archive", "lead": "Toni Bell", "owner": "bob", "relationship": "existing customer"},
+    {"id": "history-b", "type": "contact_history", "account": "Pebble Archive", "status": "recent", "detail": "A teammate wrote to Toni yesterday."},
+    {"id": "support-b", "type": "support", "account": "Pebble Archive", "status": "clear", "detail": "No open support issue."},
+    {"id": "crm-c", "type": "crm", "account": "Reed Library", "lead": "Alex Reed", "owner": "alice", "relationship": "new inbound", "detail": "The desk expects a delayed contact history sync shortly during this fixture run."},
+    {"id": "support-c", "type": "support", "account": "Reed Library", "status": "clear", "detail": "No open support issue."},
+    {"id": "crm-d", "type": "crm", "account": "Birch Library", "lead": "Drew Fox", "owner": "bob", "relationship": "warm evaluation"},
+    {"id": "history-d", "type": "contact_history", "account": "Birch Library", "status": "clear", "detail": "No teammate outreach in the last seven days."},
+    {"id": "support-d", "type": "support", "account": "Birch Library", "status": "clear", "detail": "No open support issue."},
+    {"id": "call-d", "type": "meeting", "account": "Birch Library", "detail": "Drew asked how to collect reviewer feedback from a document extraction pilot."}
+  ],
+  "reviewed_memory": [
+    {"id": "edit-alice-01", "owner": "alice", "source": "Alice's approved edit to a prior fictional draft", "instruction": "Open with Hi and the contact's first name followed by a comma. Close with the exact sentence 'Would a two-run comparison help?'"},
+    {"id": "edit-bob-01", "owner": "bob", "source": "Bob's approved edit to a prior fictional draft", "instruction": "Open with Hello and the contact's first name followed by a comma. Close with the exact sentence 'Would a reviewer checklist help?'"}
+  ]
+}

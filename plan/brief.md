@@ -1,0 +1,11 @@
+# User intent and finished-state brief
+
+Build and run a persistent, workspace-first agent toolbox in this repository, using locally signed-in Codex agents on the existing ChatGPT subscription. Use no OpenAI API key or metered runtime. Study LangChain's white paper, with its internal GTM agent as the worked design donor. Identify what that product really does, its operating invariants and dependencies, and how much of the behavior the local analogue can reproduce. Provide detailed research, runnable forkable examples, and a verified open-source Git remote.
+
+The four tenets must be observable together in one local workflow. Ongoing goal across work items. Background work awakened by stored external events and bounded self-scheduled checks. Reviewed feedback that changes later work within its scope. Different people and at least two real client surfaces sharing one work record with different permissions. Local, synthetic data and draft-only output are sufficient for the prototype. Live SaaS, publishing messages to others, paid hosting, and actual sales programs require a separate commission.
+
+Use Jeffrey Emanuel's Agentic Coding Flywheel. Preserve user intent, commission independent candidate plans, synthesize and fact-check, run independent plan audits on exact revisions and iterate until substantive issues are addressed. Translate the converged design into durable, independently reviewable work packets. The lead reconciles reviews and continues without routine approval from the user. Retain meaningful evidence and make it possible to repeat the method on later work. Leave a runnable path and verify it against the original request.
+
+Current foundations are a pinned LangGraph approval lab, a local SQLite goal-loop lab, and a synthetic GTM packet generator. Two actual Codex CLI calls on the same Marsh Observatory evidence proved that adding an approved style correction changes an otherwise matched draft. These pieces do not yet exercise the four tenets together. Use real subscription-backed inference inside the integrated loop. Keep the scope of every test visible.
+
+No temporary Git worktrees without the owner's specific approval. Use separate review sessions with read-only access. Keep runtime state, local credentials, and upstream checkouts out of versioned files. The original labs should remain independently runnable.

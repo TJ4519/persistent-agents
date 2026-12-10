@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Persistent GTM desk</title>
+  <style nonce="{{nonce}}">
+    :root {
+      color-scheme: light;
+      --paper: #f3f1ec;
+      --panel: #fffefa;
+      --ink: #1b2823;
+      --muted: #52635b;
+      --line: #d9ded5;
+      --accent: #245b4a;
+      --pale: #e7efe7;
+      --error: #9a3525;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    header {
+      background: var(--ink);
+      color: #fffefa;
+      border-bottom: 3px solid #90ad8e;
+    }
+    .bar, main { width: min(100% - 2rem, 74rem); margin-inline: auto; }
+    .bar, .section-heading, .toolbar, .inline { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+    .bar { padding: 1.2rem 0; justify-content: space-between; }
+    .section-heading { justify-content: space-between; margin-bottom: 1rem; }
+    main { padding: 1.35rem 0 3rem; }
+    h1, h2, h3, p, pre { margin: 0; }
+    h1 { font: 1.7rem/1.16 Georgia, serif; }
+    h2 { font-size: 1.12rem; }
+    h3 { font-size: 1rem; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      padding: 1.1rem;
+      min-width: 0;
+    }
+    .signin { max-width: 35rem; margin: 2.5rem auto 0; }
+    .signin p { margin: .5rem 0 .9rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
+    .stack { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+    .quiet, small { color: var(--muted); }
+    .error { color: var(--error); }
+    #message { margin-bottom: 1rem; }
+    #message:empty { display: none; }
+    #session { font-size: .88rem; }
+    label { display: grid; gap: .25rem; font-size: .92rem; font-weight: 620; }
+    input, textarea, select, button {
+      font: inherit;
+      min-height: 2.75rem;
+      border-radius: .35rem;
+      border: 1px solid #aebbb1;
+    }
+    input, textarea, select {
+      color: var(--ink);
+      background: white;
+      padding: .45rem .6rem;
+      width: 100%;
+    }
+    textarea { resize: vertical; }
+    button {
+      color: white;
+      background: var(--accent);
+      padding: .4rem .85rem;
+      border-color: var(--accent);
+      cursor: pointer;
+      font-weight: 620;
+    }
+    button.secondary { color: var(--ink); background: var(--panel); border-color: #aebbb1; }
+    button[disabled] { opacity: .55; cursor: wait; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid #8c4b10;
+      outline-offset: 2px;
+    }
+    ul { list-style: none; padding: 0; margin: 0; }
+    .work-row + .work-row, .lesson-row + .lesson-row { border-top: 1px solid var(--line); }
+    .work-row button {
+      width: 100%;
+      padding: .7rem;
+      text-align: left;
+      color: var(--ink);
+      background: transparent;
+      border-color: transparent;
+      display: grid;
+      gap: .15rem;
+    }
+    .work-row button:hover, .work-row button[aria-pressed="true"] { background: var(--pale); }
+    .work-row button[aria-pressed="true"] { border-color: #7da392; }
+    code, pre { overflow-wrap: anywhere; font-size: .85rem; }
+    pre { white-space: pre-wrap; padding: .7rem; background: var(--paper); border-radius: .35rem; }
+    .draft-body { white-space: pre-wrap; padding: .7rem 0; }
+    .trace { max-height: 24rem; overflow: auto; margin-top: .6rem; }
+    #health { display: flex; gap: .4rem 1rem; flex-wrap: wrap; font-size: .9rem; }
+    summary { cursor: pointer; font-weight: 620; }
+    summary + form { margin-top: .7rem; }
+    .lesson-row { padding: .65rem 0; }
+    .lesson-row button { margin-top: .45rem; }
+    .wrap { overflow-wrap: anywhere; }
+    @media (max-width: 47rem) {
+      .grid { grid-template-columns: 1fr; }
+      main { padding-top: 1rem; }
+      .signin { margin-top: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>Persistent GTM desk</h1>
+      <div class="toolbar">
+        <span id="session"></span>
+        <button class="secondary" type="button" id="signout" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section class="panel signin" id="login" aria-labelledby="signin-title">
+      <h2 id="signin-title">Open your inbox</h2>
+      <p class="quiet">Use the token for your role from workspace initialization.</p>
+      <form id="signin" class="stack">
+        <label>Desk token <input id="token" name="token" type="password" autocomplete="off" required></label>
+        <div><button type="submit">Open inbox</button></div>
+      </form>
+    </section>
+    <div id="workspace" class="stack" hidden>
+      <div class="section-heading">
+        <div id="health" class="quiet" aria-live="polite"></div>
+        <button class="secondary" type="button" id="refresh">Refresh inbox</button>
+      </div>
+      <div class="grid">
+        <div class="stack">
+          <section class="panel" aria-labelledby="inbox-title">
+            <h2 id="inbox-title">Work inbox</h2>
+            <ul id="work-list"></ul>
+            <p id="empty-inbox" class="quiet" hidden>There is no work in this inbox yet.</p>
+          </section>
+          <details class="panel" id="intake" hidden>
+            <summary>Add a lead event</summary>
+            <form id="intake-form" class="stack">
+              <label>Event ID <input name="event" required></label>
+              <label>Fixture account <input name="account" required></label>
+              <div><button type="submit">Add work</button></div>
+            </form>
+          </details>
+          <section class="panel" id="lesson-panel" hidden aria-labelledby="lessons-title">
+            <h2 id="lessons-title">Your reviewed lessons</h2>
+            <ul id="lesson-list"></ul>
+            <p id="empty-lessons" class="quiet" hidden>There are no reviewed lessons yet.</p>
+          </section>
+        </div>
+        <section class="panel stack" id="work-detail" aria-label="Work detail">
+          <p class="quiet">Choose a work item to inspect it.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script nonce="{{nonce}}">
+    const byId = id => document.getElementById(id);
+    const literals = {
+      queued: "Queued",
+      running: "In progress",
+      waiting: "Scheduled recheck",
+      held: "On hold",
+      ready: "Ready for review",
+      reviewed: "Reviewed",
+      failed: "Failed",
+      stale: "Stale draft"
+    };
+    let token = "";
+    let principal = "";
+    let selected = "";
+    let sessionNumber = 0;
+    let selectionNumber = 0;
+
+    function element(tag, content, className) {
+      const node = document.createElement(tag);
+      if (content !== undefined) node.textContent = content;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function fields(title, value) {
+      const row = element("p", undefined, "wrap");
+      row.append(element("strong", title + " "), document.createTextNode(value));
+      return row;
+    }
+
+    function report(message, error = false) {
+      byId("message").textContent = message;
+      byId("message").className = error ? "error" : "";
+    }
+
+    function stateLabel(state) {
+      return literals[state] || String(state || "Unknown").replaceAll("_", " ");
+    }
+
+    function dateLabel(value) {
+      if (value === undefined || value === null) return "";
+      const date = new Date(typeof value === "number" ? value * 1000 : value);
+      return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+    }
+
+    async function request(path, body) {
+      const options = {headers: {Authorization: "Bearer " + token}};
+      if (body !== undefined) {
+        options.method = "POST";
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
+      }
+      const reply = await fetch("/api/" + path, options);
+      const result = await reply.json();
+      if (!reply.ok) throw new Error(result.error || "Request failed.");
+      return result;
+    }
+
+    function workList(items) {
+      const list = byId("work-list");
+      list.replaceChildren();
+      byId("empty-inbox").hidden = items.length !== 0;
+      for (const item of items) {
+        const row = element("li", undefined, "work-row");
+        const button = element("button");
+        button.type = "button";
+        button.dataset.workId = item.id;
+        button.setAttribute("aria-pressed", String(item.id === selected));
+        button.append(
+          element("strong", item.account || "Work item"),
+          element("small", stateLabel(item.state)),
+          element("code", item.id)
+        );
+        button.addEventListener("click", () => openItem(item.id).catch(error => report(error.message, true)));
+        row.append(button);
+        list.append(row);
+      }
+    }
+
+    function healthStatus(health) {
+      const strip = byId("health");
+      const worker = typeof health.worker === "string" ? health.worker : "";
+      strip.replaceChildren();
+      if (worker) strip.append(element("span", "Worker " + worker));
+      if (health.next_due !== undefined && health.next_due !== null) {
+        strip.append(element("span", "Next wake " + dateLabel(health.next_due)));
+      }
+      for (const [state, count] of Object.entries(health.counts || {})) {
+        strip.append(element("span", stateLabel(state) + " " + count));
+      }
+      if (health.last_error) strip.append(element("span", "Last error " + health.last_error, "error"));
+    }
+
+    function lessonList(items) {
+      const list = byId("lesson-list");
+      list.replaceChildren();
+      byId("empty-lessons").hidden = items.length !== 0;
+      for (const lesson of items) {
+        const row = element("li", undefined, "lesson-row");
+        row.append(element("p", lesson.instruction, "wrap"));
+        row.append(element("small", "Proposal " + lesson.proposal + (lesson.active ? "" : " · revoked"), "wrap"));
+        if (lesson.active) {
+          const button = element("button", "Revoke lesson", "secondary");
+          button.type = "button";
+          button.addEventListener("click", async () => {
+            try {
+              await request("lessons/" + encodeURIComponent(lesson.id) + "/revoke", {});
+              report("Lesson revoked.");
+              await refresh();
+            } catch (error) {
+              report(error.message, true);
+            }
+          });
+          row.append(document.createElement("br"), button);
+        }
+        list.append(row);
+      }
+    }
+
+    async function refresh() {
+      const session = sessionNumber;
+      const [items, health] = await Promise.all([request("work"), request("health")]);
+      if (session !== sessionNumber) return;
+      principal = health.actor || principal;
+      byId("session").textContent = principal ? "Signed in as " + principal : "";
+      healthStatus(health);
+      workList(items);
+      const isRep = principal !== "team";
+      byId("intake").hidden = !isRep;
+      byId("lesson-panel").hidden = !isRep;
+      if (isRep) {
+        const lessons = await request("lessons");
+        if (session === sessionNumber) lessonList(lessons);
+      }
+    }
+
+    function reviewEditor(item) {
+      const form = element("form", undefined, "stack");
+      form.id = "review-form";
+      const decision = element("select");
+      const decisionLabel = element("label", "Decision");
+      decision.id = "decision";
+      for (const [value, display] of [["approve", "Approve draft"], ["reject", "Reject draft"], ["edit", "Record edited draft"]]) {
+        const option = element("option", display);
+        option.value = value;
+        decision.append(option);
+      }
+      decisionLabel.append(decision);
+      const editArea = element("div", undefined, "stack");
+      editArea.hidden = true;
+      const editLabel = element("label", "Edited draft");
+      const edited = element("textarea");
+      edited.id = "edited";
+      edited.rows = 6;
+      edited.value = item.proposal.body;
+      editLabel.append(edited);
+      const lessonLabel = element("label", "Optional lesson for future drafts");
+      const lesson = element("textarea");
+      lesson.id = "lesson";
+      lesson.rows = 2;
+      lessonLabel.append(lesson);
+      editArea.append(editLabel, lessonLabel);
+      decision.addEventListener("change", () => {
+        editArea.hidden = decision.value !== "edit";
+        edited.required = decision.value === "edit";
+      });
+      const button = element("button", "Record decision");
+      button.type = "submit";
+      const action = element("div");
+      action.append(button);
+      form.append(decisionLabel, editArea, action);
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const payload = {proposal: item.proposal.id, decision: decision.value};
+        if (decision.value === "edit") {
+          payload.edited = edited.value;
+          payload.lesson = lesson.value;
+        }
+        button.disabled = true;
+        try {
+          await request("work/" + encodeURIComponent(item.id) + "/review", payload);
+          report("Decision recorded.");
+          await refresh();
+          if (selected === item.id) await openItem(item.id);
+        } catch (error) {
+          report(error.message, true);
+          button.disabled = false;
+        }
+      });
+      return form;
+    }
+
+    function showItem(item) {
+      const panel = byId("work-detail");
+      panel.replaceChildren(
+        element("h2", item.account || "Shared work"),
+        fields("Work ID", item.id),
+        fields("Stage", stateLabel(item.state))
+      );
+      if (item.event) panel.append(fields("Event", item.event));
+      if (item.owner) panel.append(fields("Owner", item.owner));
+      if (item.reason) panel.append(element("p", item.reason, "wrap"));
+      if (item.origin) panel.append(fields("Trigger", item.origin));
+      if (item.state === "waiting" && item.due !== undefined) panel.append(fields("Due", dateLabel(item.due)));
+      if (item.proposal) {
+        const draft = item.proposal;
+        panel.append(
+          element("h3", "Proposed draft"),
+          fields("Proposal ID", draft.id),
+          fields("Subject", draft.subject),
+          element("p", draft.body, "draft-body"),
+          fields("Rationale", draft.review_note),
+          fields("Sources", (draft.evidence_ids || []).join(", "))
+        );
+        if (item.review) {
+          panel.append(fields("Review", item.review.decision));
+          if (item.review.edited) panel.append(element("p", item.review.edited, "draft-body"));
+        } else if (draft.stale) {
+          panel.append(element("p", "Evidence or guidance changed. Add a new event ID for this account to refresh the draft.", "error"));
+        } else {
+          panel.append(reviewEditor(item));
+        }
+      }
+      if (item.trace?.length) {
+        const trace = element("details");
+        trace.append(element("summary", "Decision trace"), element("pre", JSON.stringify(item.trace, null, 2), "trace"));
+        panel.append(trace);
+      }
+    }
+
+    async function openItem(id) {
+      const attempt = ++selectionNumber;
+      const session = sessionNumber;
+      const item = await request("work/" + encodeURIComponent(id));
+      if (attempt !== selectionNumber || session !== sessionNumber) return;
+      selected = id;
+      for (const button of byId("work-list").querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset.workId === id));
+      }
+      showItem(item);
+    }
+
+    byId("signin").addEventListener("submit", async event => {
+      event.preventDefault();
+      const field = byId("token");
+      token = field.value.trim();
+      field.value = "";
+      ++sessionNumber;
+      try {
+        await refresh();
+        byId("login").hidden = true;
+        byId("workspace").hidden = false;
+        byId("signout").hidden = false;
+        report("");
+      } catch (error) {
+        token = "";
+        report(error.message, true);
+        field.focus();
+      }
+    });
+
+    byId("signout").addEventListener("click", () => {
+      token = "";
+      principal = "";
+      selected = "";
+      ++sessionNumber;
+      byId("workspace").hidden = true;
+      byId("signout").hidden = true;
+      byId("session").textContent = "";
+      byId("login").hidden = false;
+      byId("work-detail").replaceChildren(element("p", "Choose a work item to inspect it.", "quiet"));
+      byId("work-list").replaceChildren();
+      byId("lesson-list").replaceChildren();
+      byId("intake-form").reset();
+      report("");
+      byId("token").focus();
+    });
+
+    byId("refresh").addEventListener("click", async () => {
+      try {
+        await refresh();
+        report("Inbox refreshed. Reopen a work item to update its detail.");
+      } catch (error) {
+        report(error.message, true);
+      }
+    });
+
+    byId("intake-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        const item = await request("work", data);
+        report(item.duplicate ? "Work already exists for this event." : "Lead event queued.");
+        form.reset();
+        await refresh();
+        await openItem(item.id);
+      } catch (error) {
+        report(error.message, true);
+      }
+    });
+  </script>
+</body>
+</html>
